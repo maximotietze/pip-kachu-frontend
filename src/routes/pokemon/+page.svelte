@@ -33,7 +33,7 @@
         {#each data.pokemons as pokemon}
         <tr>
             <td>{pokemon.id}</td>
-            <td>{pokemon.nombre}</td>
+            <td><a href="/pokemon/{pokemon.id}">{pokemon.nombre}</a></td>
             <td><img src={pokemon.imagen} alt={pokemon.nombre} width="75" /></td>
             <td>{pokemon.tipos[0].nombre}</td>
             <td>{pokemon.tipos[1]?.nombre || 'No tiene'}</td>
@@ -44,19 +44,19 @@
 <style>
     table {
         width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
     }
     tr {
-        display: flex;
-        padding: 5px;
-        border: 1px solid;
         text-align: center;
     }
     th, td {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        padding: 1rem;
+        border: 1px solid;
         font-size: 20px;
         text-transform: capitalize;
+    }
+    h1 {
+        text-align: center;
     }
 </style>
