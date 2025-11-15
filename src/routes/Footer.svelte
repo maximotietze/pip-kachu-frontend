@@ -1,5 +1,5 @@
 <footer>
-    <p>Falopa</p>
+    <p>Creado por Mirko, Maximo y Diego</p>
 </footer>
 
 <style>
@@ -7,5 +7,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        font-weight: bold;
     }
 </style>

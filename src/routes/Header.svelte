@@ -1,4 +1,5 @@
 <nav>
+    <a href="/">Inicio</a>
     <a href="/pokemon">Pokemon</a>
     <a href="/movimiento">Movimiento</a>
 </nav>
