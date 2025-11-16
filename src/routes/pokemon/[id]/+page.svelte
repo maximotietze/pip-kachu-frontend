@@ -66,7 +66,7 @@
                 <div class="tipo-movimientos">
                     <ul>
                         {#each data.pokemon.movimientos_huevo as huevo}
-                            <li>{huevo.nombre}</li>
+                            <li><a href="/movimientos/{huevo.id}">{huevo.nombre}</a></li>
                         {/each}
                     </ul>
                 </div>
@@ -76,7 +76,7 @@
                 <div class="tipo-movimientos">
                 <ul>
                     {#each data.pokemon.movimientos_nivel as nivel}
-                        <li>{nivel.nombre}</li>
+                        <li><a href="/movimientos/{nivel.id}">{nivel.nombre}</a></li>
                     {/each}
                 </ul>
                 </div>
@@ -86,7 +86,7 @@
                 <div class="tipo-movimientos">
                 <ul>
                     {#each data.pokemon.movimientos_maquina as maquina}
-                        <li>{maquina.nombre}</li>
+                        <li><a href="/movimientos/{maquina.id}">{maquina.nombre}</a></li>
                     {/each}
                 </ul>
                 </div>
