@@ -2,6 +2,7 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import Header from './Header.svelte';
     import Footer from './Footer.svelte';
+    import '/src/app.css'
 
 	let { children } = $props();
 </script>
