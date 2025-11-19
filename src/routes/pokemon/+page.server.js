@@ -7,8 +7,8 @@ export async function load({ url }) {
     const nombre = url.searchParams.get('nombre_parcial') || '';
     const tipo = url.searchParams.get('tipo') || '';
     const min_stat = url.searchParams.get('min_stat') || '';
-    let apiUrl = new URL('http://localhost:8000/api/pokemon/')
-    let apiUrl_2 = new URL('http://localhost:8000/api/tipos/')
+    let apiUrl = new URL('http://127.0.0.1:8000/api/pokemon/')
+    let apiUrl_2 = new URL('http://127.0.0.1:8000/api/tipos/')
     apiUrl.searchParams.set('limit', pageSize.toString());
     apiUrl.searchParams.set('offset', offset.toString());
     if (nombre)apiUrl.searchParams.set('nombre_parcial', nombre);
