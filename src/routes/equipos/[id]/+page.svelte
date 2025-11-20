@@ -6,7 +6,7 @@
 
 
 <h2>Lista de integrantes del equipo</h2>
-{#if data.equipo.integrantes.length === 0}
+{#if data.equipo.integrantes.length == 0}
     <p>No hay integrantes en el equipo.</p>
 {:else}
 
@@ -22,7 +22,10 @@
         {#each data.equipo.integrantes as integrante}
         <tr>
             <td>{integrante.apodo}</td>
-            <td><a href="/pokemon/{integrante.pokemon.id}">{integrante.pokemon.nombre}</a></td>
+            <td>
+                <a href="/pokemon/{integrante.pokemon.id}">{integrante.pokemon.nombre}</a>
+                <img src={integrante.pokemon.imagen} alt="">
+            </td>
             <td>
                 {#each integrante.movimientos as movimiento}
                     <div><a href="/movimientos/{movimiento.id}">{movimiento.nombre}</a></div>

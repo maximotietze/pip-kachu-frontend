@@ -7,21 +7,39 @@
     <p>No hay equipos disponibles.</p>
 {:else}
     <h1>Listado de equipos</h1>
-    <table>
+   <table>
     <thead>
         <tr>
-           <th>Nombre</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
         {#each data.equipos as equipo}
-        <tr>    
+        <tr>
             <td><a href="/equipos/{equipo.id}">{equipo.nombre}</a></td>
+            <td>
+                <form method="POST" action="?/borrar_equipo">
+                    <input type="hidden" name="equipo_id" value={equipo.id}>
+                    <button>
+                        Eliminar Equipo
+                    </button>
+                </form>
+            </td>
         </tr>
         {/each}
     </tbody>
 </table>
 {/if}
+
+ <form method="POST" action="?/crear_equipo">
+                    <input type="text" name="nombre_equipo">
+                    <button>
+                        crear Equipo
+                    </button>
+</form>
+
+
 
 <style>
     table {
