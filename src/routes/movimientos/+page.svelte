@@ -99,21 +99,117 @@
     </tbody>
 </table>
 <style>
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-    tr {
-        text-align: center;
-    }
-    th, td {
-        padding: 1rem;
-        border: 1px solid;
-        font-size: 20px;
-        text-transform: capitalize;
-    }
-    h1 {
-        text-align: center;
-    }
+   div {
+    padding: 1rem;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    color: #023e8a;
+    margin-bottom: 1rem;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #f7f7f7;
+    padding: 0.8rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.filtro label {
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.filtro input[type="text"],
+.filtro select {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 150px;
+}
+
+.search-button,
+.clear-button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+    transition: background 0.2s;
+}
+
+.search-button {
+    background-color: #0077b6;
+    color: white;
+}
+
+.search-button:hover {
+    background-color: #023e8a;
+}
+
+.clear-button {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.clear-button:hover {
+    background-color: #bdbdbd;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+thead {
+    background-color: #0077b6;
+    color: white;
+}
+
+th, td {
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 16px;
+    text-transform: capitalize;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+tbody tr:hover {
+    background-color: #e0f2fe;
+}
+
+a {
+    color: #023e8a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
 </style>
