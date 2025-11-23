@@ -6,7 +6,7 @@
     <div class="grilla">
         <div class="movimiento-descripcion">
             <h1>{data.movimiento.nombre}</h1>   
-            <h2>Descripcion</h2>
+            <h2>Descripción</h2>
             <div class="efecto-descripcion">
                 <p>{data.movimiento.efecto}</p>
             </div>
@@ -14,7 +14,7 @@
         <div class="movimiento-info">
             <div class="info-grilla">
                 <h3>Tipo</h3>
-                <h3>Categoria</h3>
+                <h3>Categoría</h3>
                 <div class="stat-value">
                     <p>{data.movimiento.tipo.nombre}</p>
                 </div>
@@ -24,7 +24,7 @@
             </div>
             <div class="stats-grid">
                 <h2>Potencia</h2>
-                <h2>Precision</h2>
+                <h2>Precisión</h2>
                 <h2>PP</h2>
                 <div class="stat-value">
                     <p>{data.movimiento.potencia}</p>
@@ -60,7 +60,7 @@
                 </div>
             </div>
             <div class="caja-info">
-                <h2>Maquina</h2>
+                <h2>Máquina</h2>
                 <div class="pokemon-lista">
                     <ul>
                         {#each data.movimiento.pokemon_por_maquina as maquina}

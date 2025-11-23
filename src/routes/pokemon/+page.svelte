@@ -95,7 +95,7 @@
         <div class="filtro">
             <label>
                 <input type="checkbox" bind:checked={minStatActivado}>
-                Estadistica Minima
+                Estadística Mínima
             </label>
             {#if minStatActivado}
                     <input
