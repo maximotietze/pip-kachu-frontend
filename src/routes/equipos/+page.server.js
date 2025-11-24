@@ -35,8 +35,9 @@ export const actions={
 
       if (!response.ok) {
         if (response.status === 409) {
-            return { error: body.error || 'Ya existe el equipo creado', code: res.status };
+            return fail(409, { error: 'Ya existe un equipo con ese nombre' });
         }
+        return fail(response.status, { error: 'Error al crear equipo' });
       }
 
       return { success: true };
@@ -59,7 +60,7 @@ export const actions={
           return fail(409, { error: 'Ya existe un equipo con ese nombre' });
         }
         if (response.status === 404) {
-          return fail(404, { error: 'No se pudo crear el equipo.' });
+          return fail(404, { error: 'Equipo no encontrado' });
         }
         return fail(response.status, { error: 'Ocurrió un error inesperado.' });
       }
