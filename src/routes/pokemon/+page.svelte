@@ -94,26 +94,6 @@
             <button class="clear-button" onclick={limpiar}>Reset</button>  
         {/if}
     </div>
-    <div class="filtro">
-        <label>
-            <input type="checkbox" bind:checked={minStatActivado}>
-            Estadística Mínima
-        </label>
-        {#if minStatActivado}
-            <input
-                type="text"
-                bind:value={min_stat_param}
-                placeholder={placeholder_min_stat}
-                autocomplete="off"
-                onkeydown={handleKeydown}
-            />
-        {/if}
-    </div>
-
-    {#if nombreActivado || tipoActivado || minStatActivado}
-        <button class="btn btn-primary" onclick={buscar}>Buscar</button>
-        <button class="btn btn-secondary" onclick={limpiar}>Reset</button>
-    {/if}
 </div>
 
 <div class="cards-container">
