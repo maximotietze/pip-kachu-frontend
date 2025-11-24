@@ -26,8 +26,7 @@ export const actions={
     },
     crear_equipo: async ({ request }) => {
     const data = await request.formData();
-    try {
-      const response = await fetch('http://localhost:8000/api/equipos', {
+      const response = await fetch('http://localhost:8000/api/equipos/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre:data.get('nombre_equipo') })
@@ -35,18 +34,14 @@ export const actions={
 
       if (!response.ok) {
         if (response.status === 409) {
-            return { error: body.error || 'Ya existe el equipo creado', code: res.status };
+            return fail(409, { error: `El equipo "${data.get('nombre_equipo')}" ya existe`});
         }
       }
       return { success: true };
 
-    } catch (e) {
-      return fail(500, { error: e.message });
-    }
-  },
+    }, 
     actualizar_equipo:async({cookies,request})=>{
         const data=await request.formData()
-        try {
       const response = await fetch(`http://localhost:8000/api/equipos/${data.get('equipo_id')}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -55,14 +50,11 @@ export const actions={
 
       if (!response.ok) {
         if (response.status === 409) {
-          return fail(409, { error: 'Ya existe un equipo con ese nombre' });
+          return fail(409, { error: `ya existe un equipo con el nombre "${data.get('nombre')}"` });
         }
       }
 
       return { success: true };
 
-    } catch (e) {
-      return fail(500, { error: e.message });
-    }
-    }
-}
+    } 
+  }

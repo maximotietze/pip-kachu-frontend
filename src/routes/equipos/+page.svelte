@@ -1,17 +1,12 @@
 <script>
-    let { data } = $props();
+    let { data,form } = $props();
     import { enhance } from '$app/forms';
+  
+     
 </script>
 
-{#if data?.error}
-  <p class="mensaje error">{data.error}</p>
-{/if}
-
-{#if data?.success}
-  <p class="mensaje success">Equipo creado correctamente!</p>
-{/if}
-
 <h1>Equipos</h1>
+
 
 {#if data.equipos.length === 0}
   <p class="mensaje neutral">No hay equipos disponibles.</p>
@@ -32,8 +27,9 @@
 <h2>Crear Equipo</h2>
 <form method="POST" action="?/crear_equipo" use:enhance class="form-inline">
   <input type="text" name="nombre_equipo" placeholder="Nombre del equipo" required />
-  <button type="submit" class="btn btn-primary">Crear</button>
+  <button type="submit" class="btn btn-primary" onclick={mostrar}>Crear</button>
 </form>
+
 
 <h2>Actualizar Equipo</h2>
 <form method="POST" action="?/actualizar_equipo" class="form-inline" use:enhance>
@@ -46,7 +42,51 @@
   <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
 
+{#if form?.error}
+     <div class="error-box">
+        <span class="icon">⚠️</span>
+        <p class="msg">{form.error}</p>
+    </div>
+{/if}
+
+
 <style>
+    .error-box {
+        background: #ffe3e3;
+        border: 1px solid #ffb3b3;
+        color: #b10000;
+        padding: 1rem 1.2rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1rem;
+        max-width: 400px;
+        margin: 1rem auto;
+        box-shadow: 0 2px 8px rgba(255, 0, 0, 0.15);
+        animation: aparecer 0.2s ease-out;
+    }
+
+    .icon {
+        font-size: 1.4rem;
+    }
+
+    .msg {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
   body {
     font-family: 'Inter', sans-serif;
     background: #f5f7fa;
