@@ -36,7 +36,7 @@
 </form>
 
 <h2>Actualizar Equipo</h2>
-<form method="POST" action="?/actualizar_equipo" class="form-inline">
+<form method="POST" action="?/actualizar_equipo" class="form-inline" use:enhance>
   <select name="equipo_id">
     {#each data.equipos as equipo}
       <option value={equipo.id}>{equipo.nombre}</option>

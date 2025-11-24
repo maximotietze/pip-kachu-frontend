@@ -38,7 +38,6 @@ export const actions={
             return { error: body.error || 'Ya existe el equipo creado', code: res.status };
         }
       }
-
       return { success: true };
 
     } catch (e) {
@@ -58,10 +57,6 @@ export const actions={
         if (response.status === 409) {
           return fail(409, { error: 'Ya existe un equipo con ese nombre' });
         }
-        if (response.status === 404) {
-          return fail(404, { error: 'No se pudo crear el equipo.' });
-        }
-        return fail(response.status, { error: 'Ocurrió un error inesperado.' });
       }
 
       return { success: true };
