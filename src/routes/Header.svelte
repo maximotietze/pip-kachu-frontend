@@ -4,6 +4,7 @@
         <a href="/">Inicio</a>
         <a href="/pokemon">Pokemon</a>
         <a href="/movimientos">Movimiento</a>
+        <a href="/equipos">Equipos</a>
     </div>
 </nav>
 
