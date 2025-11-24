@@ -44,36 +44,54 @@
 
 <div class="pagination-container">
     <Pagination currentPage={data.currentPage} pageSize={data.pageSize} lastPage={data.lastPage} />
-</div>
-
-<div class="filtros">
-    <div class="filtro">
-        <label>
-            <input type="checkbox" bind:checked={nombreActivado}>
-            Nombre
-        </label>
-        {#if nombreActivado}
-            <input
-                type="text"
-                bind:value={nombre_param}
-                placeholder={placeholder_nombre}
-                autocomplete="off"
-                onkeydown={handleKeydown}
-            />
-        {/if}
-    </div>
-    <div class="filtro">
-        <label>
-            <input type="checkbox" bind:checked={tipoActivado}>
-            Tipo
-        </label>
-        {#if tipoActivado}
-            <select bind:value={tipo_param}>
-                <option value="" disabled selected>Seleccione un tipo</option>
-                {#each data.tipos as tipo}
-                    <option value={tipo.id}>{tipo.nombre}</option>
-                {/each}
-            </select>
+    <div class="filtros">
+        <div class="filtro">
+            <label>
+                <input type="checkbox" bind:checked={nombreActivado}>
+                Nombre
+            </label>
+            {#if nombreActivado}
+                    <input
+                    type="text"
+                    bind:value={nombre_param}
+                    placeholder={placeholder_nombre}
+                    autocomplete="off"
+                    onkeydown={handleKeydown}
+                    />
+            {/if}
+        </div>
+        <div class="filtro">
+            <label>
+                <input type="checkbox" bind:checked={tipoActivado}>
+                Tipo
+            </label>
+            {#if tipoActivado}
+                <select bind:value={tipo_param}>
+                    <option value="" disabled selected>Seleccione un tipo</option>
+                    {#each data.tipos as tipo}
+                        <option value={tipo.id}>{tipo.nombre}</option>
+                    {/each}
+                </select>
+            {/if}
+        </div>
+        <div class="filtro">
+            <label>
+                <input type="checkbox" bind:checked={minStatActivado}>
+                Estadística Mínima
+            </label>
+            {#if minStatActivado}
+                    <input
+                    type="text"
+                    bind:value={min_stat_param}
+                    placeholder={placeholder_min_stat}
+                    autocomplete="off"
+                    onkeydown={handleKeydown}
+                    />
+            {/if}
+        </div>
+        {#if nombreActivado || tipoActivado || minStatActivado}
+            <button class="search-button" onclick={buscar}>Buscar</button>
+            <button class="clear-button" onclick={limpiar}>Reset</button>  
         {/if}
     </div>
     <div class="filtro">
