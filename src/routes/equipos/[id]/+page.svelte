@@ -89,13 +89,13 @@
   }
   .mensaje.neutral { background-color: #fff3e0; color: #f4a261; }
 
-  .cards-container {
+.cards-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(3, 1fr); 
     gap: 1rem;
     margin: 1rem auto;
-    max-width: 900px;
-  }
+    max-width: 900px; 
+}
 
   .card {
     background: white;
