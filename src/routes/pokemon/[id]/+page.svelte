@@ -295,6 +295,7 @@ body {
 
     justify-content: center; 
     align-items: center;
+    margin-left: 35%;
 }
 
 .evolucion-card {
