@@ -26,6 +26,10 @@
         {:else}
           <p class="mensaje neutral">No tiene movimientos</p>
         {/if}
+          <form method="POST" action="?/eliminar_integrante" use:enhance style="margin-top:0.5rem">
+            <input type="hidden" name="integrante_id" value={integrante.id} />
+            <button type="submit" class="btn btn-danger">Eliminar integrante</button>
+          </form>
       </div>
     {/each}
   </div>
@@ -51,6 +55,26 @@
   </select>
   <input type="number" name="id_movimiento" placeholder="ID de movimiento" required />
   <button type="submit" class="btn btn-primary">Añadir movimiento</button>
+</form>
+
+
+<h2>Editar integrante</h2>
+<form method="POST" action="?/actualizar_integrante" use:enhance class="form-inline">
+  <select name="integrante_id" required>
+    <option value="" disabled selected>Selecciona integrante</option>
+    {#each data.equipo.integrantes as integrante}
+      <option value={integrante.id}>{integrante.apodo}</option>
+    {/each}
+  </select>
+  <input type="text" name="apodo" placeholder="Nuevo apodo" required />
+  {#each [1,2,3,4] as i}
+    {#if i === 1}
+      <input type="number" name="movimientos" min="1" placeholder="ID movimiento (obligatorio)" required />
+    {:else}
+      <input type="number" name="movimientos" min="1" placeholder="ID movimiento" />
+    {/if}
+  {/each}
+  <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
 
 
