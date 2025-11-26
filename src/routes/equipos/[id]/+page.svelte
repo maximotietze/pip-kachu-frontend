@@ -38,11 +38,7 @@
 <h2>Añadir Integrante</h2>
 <form method="POST" action="?/crear_integrante" use:enhance class="form-inline">
   <input type="text" name="apodo_integrante" placeholder="Apodo del integrante" required />
-  <select name="pokemon_id">
-    {#each data.lista_pokemones as pokemon}
-      <option value={pokemon.id}>{pokemon.nombre}</option>
-    {/each}
-  </select>
+  <input type="number" name="pokemon_id" placeholder="ID del Pokémon" min="1" required />
   <button type="submit" class="btn btn-primary">Crear</button>
 </form>
 
