@@ -43,6 +43,7 @@
       <option value={pokemon.id}>{pokemon.nombre}</option>
     {/each}
   </select>
+  <input type="number" name="pokemon_id" placeholder="ID del Pokémon" min="1" required />
   <button type="submit" class="btn btn-primary">Crear</button>
 </form>
 
