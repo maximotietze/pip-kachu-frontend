@@ -174,6 +174,7 @@ body {
 .pokemon-imagen {
     composes: card;
     text-align: center;
+    text-transform: capitalize;
 }
 
 .pokemon-imagen h1 {
@@ -288,8 +289,14 @@ body {
 .pokemons-movimiento {
     composes: card;
     grid-column: span 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
 }
 
+.pokemons-movimiento h1 {
+    grid-column: 1 / -1;
+}
 .caja-info {
     background: #f7f8ff;
     padding: 1rem;
@@ -300,8 +307,9 @@ body {
 
 .movimiento-lista ul {
     list-style: none;
+    text-align: center;
     padding: 0;
-    max-height: 160px;
+    max-height: 250px;
     overflow-y: auto;
 }
 

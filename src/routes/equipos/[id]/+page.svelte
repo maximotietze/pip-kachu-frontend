@@ -131,6 +131,9 @@
     align-items: center;
     transition: transform 0.2s, box-shadow 0.2s;
   }
+  .card p {
+    text-transform: capitalize;
+  }
   .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 6px 16px rgba(0,0,0,0.12);
