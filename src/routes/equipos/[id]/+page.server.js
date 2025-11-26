@@ -3,13 +3,29 @@ import { error } from '@sveltejs/kit';
 import { fail } from '@sveltejs/kit';
 
 export async function load({ params, url }) {
+
+  // carga de todos los pokemones usando limit y offset para poder mostrarlos todos en un input
+    let lista_pokemones = []
+    let limit = 50;
+    let offset = 0;
+     while (true) {
+        const resultado = await fetch(
+            `http://localhost:8000/api/pokemon/?limit=${limit}&offset=${offset}`);
+        // levanta los pokemones con el limit y offset puesto por las variables
+        const listado_acortado = await resultado.json();
+        // aca no levanta mas pokemones
+        if (listado_acortado.length === 0) 
+          break;
+          // levanto esos pokemones de listado_acortado y los meto a mi lista definitiva
+        for (const pokemon of listado_acortado) {
+          lista_pokemones.push(pokemon);
+          }
+        offset += limit;
+    }
     let apiUrl = new URL(`http://localhost:8000/api/equipos/${params.id}`)
-    let apiUrl2= new URL(`http://localhost:8000/api/pokemon/`)
     const response = await fetch(apiUrl);
-    const response2= await fetch(apiUrl2)
     const equipo = await response.json();
-    const lista_pokemones= await response2.json()
-     if (!response.ok || !response2.ok) {
+     if (!response.ok) {
         throw error(response.status, "ocurrio un error al cargar la pagina");
     }
     return {equipo,lista_pokemones};
@@ -21,7 +37,7 @@ export const actions = {
     const response = await fetch(`http://localhost:8000/api/equipos/${params.id}/integrantes`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_pokemon: data.get('pokemon_id'), apodo: data.get('apodo_integrante') })
+      body: JSON.stringify({ id_pokemon: data.get('id_pokemon_integrante'), apodo: data.get('apodo_integrante') })
     });
     
     if (!response.ok) {

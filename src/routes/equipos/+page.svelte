@@ -31,6 +31,7 @@
 </form>
 
 
+{#if data.equipos.length!=0}
 <h2>Actualizar Equipo</h2>
 <form method="POST" action="?/actualizar_equipo" class="form-inline" use:enhance>
   <select name="equipo_id">
@@ -41,6 +42,7 @@
   <input type="text" name="nombre" placeholder="Nuevo nombre" required />
   <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
+{/if}
 
 {#if form?.error}
      <div class="error-box">

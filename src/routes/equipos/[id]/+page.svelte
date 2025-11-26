@@ -38,7 +38,7 @@
 <h2>Añadir Integrante</h2>
 <form method="POST" action="?/crear_integrante" use:enhance class="form-inline">
   <input type="text" name="apodo_integrante" placeholder="Apodo del integrante" required />
-  <select name="pokemon_id">
+  <select name="id_pokemon_integrante">
     {#each data.lista_pokemones as pokemon}
       <option value={pokemon.id}>{pokemon.nombre}</option>
     {/each}
@@ -46,6 +46,8 @@
   <button type="submit" class="btn btn-primary">Crear</button>
 </form>
 
+
+{#if data.equipo.integrantes.length!=0}
 <h2>Agregar Movimiento</h2>
 <form method="POST" action="?/agregar_movimiento" use:enhance class="form-inline">
   <select name="integrante_id">
@@ -60,6 +62,13 @@
 
 <h2>Editar integrante</h2>
 <form method="POST" action="?/actualizar_integrante" use:enhance class="form-inline">
+
+  <select name="movimiento_id" required>
+    <option value="" disabled selected>Selecciona integrante</option>
+    {#each data.lista_movimientos as movimiento}
+      <option value={movimiento.id}>{movimiento.nombre}</option>
+    {/each}
+    </select>
   <select name="integrante_id" required>
     <option value="" disabled selected>Selecciona integrante</option>
     {#each data.equipo.integrantes as integrante}
@@ -76,6 +85,9 @@
   {/each}
   <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
+{/if}
+
+
 
 
 
