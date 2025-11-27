@@ -3,7 +3,6 @@ import { error } from '@sveltejs/kit';
 import { fail } from '@sveltejs/kit';
 
 export async function load({ params, url }) {
-
   // carga de todos los pokemones usando limit y offset para poder mostrarlos todos en un input
     let lista_pokemones = []
     let limit = 50;
@@ -68,7 +67,7 @@ export const actions = {
     
     if (!response.ok) {
       if (response.status === 409) {
-        return fail(409, { error: `Movimiento invalido` });
+        return fail(409, { error: `El pokemon del integrante no tiene el movimiento seleccionado` });
       }
     }
     const result = await response.json();
