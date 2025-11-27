@@ -50,25 +50,24 @@
 {#if data.equipo.integrantes.length!=0}
 <h2>Agregar Movimiento</h2>
 <form method="POST" action="?/agregar_movimiento" use:enhance class="form-inline">
-  <select name="integrante_id">
+  <select name="integrante_id" required>
+    <option value="" disabled selected>Selecciona integrante</option>
     {#each data.equipo.integrantes as integrante}
       <option value={integrante.id}>{integrante.apodo}</option>
     {/each}
   </select>
-  <input type="number" name="id_movimiento" placeholder="ID de movimiento" required />
+  <select name="id_movimiento" required>
+    <option value="" disabled selected>Selecciona movimiento</option>
+    {#each data.lista_movimientos as movimiento}
+      <option value={movimiento.id}>{movimiento.nombre}</option>
+    {/each}
+  </select>
   <button type="submit" class="btn btn-primary">Añadir movimiento</button>
 </form>
 
 
 <h2>Editar integrante</h2>
 <form method="POST" action="?/actualizar_integrante" use:enhance class="form-inline">
-
-  <select name="movimiento_id" required>
-    <option value="" disabled selected>Selecciona integrante</option>
-    {#each data.lista_movimientos as movimiento}
-      <option value={movimiento.id}>{movimiento.nombre}</option>
-    {/each}
-    </select>
   <select name="integrante_id" required>
     <option value="" disabled selected>Selecciona integrante</option>
     {#each data.equipo.integrantes as integrante}
@@ -76,13 +75,27 @@
     {/each}
   </select>
   <input type="text" name="apodo" placeholder="Nuevo apodo" required />
-  {#each [1,2,3,4] as i}
-    {#if i === 1}
-      <input type="number" name="movimientos" min="1" placeholder="ID movimiento (obligatorio)" required />
-    {:else}
-      <input type="number" name="movimientos" min="1" placeholder="ID movimiento" />
-    {/if}
-  {/each}
+    <div class="grupo-movimientos">
+    {#each [1,2,3,4] as i}
+      <div class="campo-movimiento">
+        {#if i === 1}
+          <select name="movimientos" required>
+            <option value="" disabled selected>Selecciona movimiento (obligatorio)</option>
+            {#each data.lista_movimientos as movimiento}
+              <option value={movimiento.id}>{movimiento.nombre}</option>
+            {/each}
+          </select>
+        {:else}
+          <select name="movimientos">
+            <option value="" disabled selected>Selecciona movimiento</option>
+            {#each data.lista_movimientos as movimiento}
+              <option value={movimiento.id}>{movimiento.nombre}</option>
+            {/each}
+          </select>
+        {/if}
+      </div>
+    {/each}
+  </div>
   <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
 {/if}
@@ -219,5 +232,19 @@
   @keyframes aparecer {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  .grupo-movimientos {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .campo-movimiento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 180px;
   }
 </style>

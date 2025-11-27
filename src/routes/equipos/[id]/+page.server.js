@@ -22,13 +22,23 @@ export async function load({ params, url }) {
           }
         offset += limit;
     }
+  // Carga de todos los movimientos usando paginación
+    let lista_movimientos = [];
+    let mov_offset = 0;
+    while (true) {
+      const mov_resultado = await fetch(`http://localhost:8000/api/movimientos/?limit=${limit}&offset=${mov_offset}`);
+      const mov_listado = await mov_resultado.json();
+      if (mov_listado.length === 0) break;
+      lista_movimientos.push(...mov_listado);
+      mov_offset += limit;
+    }
     let apiUrl = new URL(`http://localhost:8000/api/equipos/${params.id}`)
     const response = await fetch(apiUrl);
     const equipo = await response.json();
      if (!response.ok) {
         throw error(response.status, "ocurrio un error al cargar la pagina");
     }
-    return {equipo,lista_pokemones};
+    return {equipo,lista_pokemones, lista_movimientos};
 }
 
 export const actions = {
