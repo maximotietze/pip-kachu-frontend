@@ -76,7 +76,7 @@
 
 
 .movimiento-detallado {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 2rem auto;
     padding: 2rem;
     font-family: 'Segoe UI', Roboto, sans-serif;
@@ -143,6 +143,7 @@
 
 .info-grilla {
     grid-template-columns: 1fr 1fr;
+    text-transform: capitalize;
 }
 
 .stats-grid {
@@ -164,9 +165,17 @@
 
 
 .movimiento-pokemons {
-    grid-column: 3 / 4;
     display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 1rem;
+}
+
+.movimiento-pokemons h2 {
+    grid-column: 1 / -1;
+    font-size: 1.5rem;
+    color: #1d3557;
+    margin-bottom: 1rem;
+    text-align: center;
 }
 
 .caja-info {
@@ -180,12 +189,14 @@
 .caja-info h2 {
     font-size: 1.2rem;
     color: #457b9d;
+    text-align: center;
     margin-bottom: 0.5rem;
 }
 
 
 .pokemon-lista {
-    max-height: 200px;
+    max-height: 150px;
+    text-transform: capitalize;
     overflow-y: auto;
     padding-left: 0;
 }

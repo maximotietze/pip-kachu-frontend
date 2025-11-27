@@ -61,16 +61,18 @@
             </div>
         </div>
 
-        <div class="pokemon-evoluciones">
-            <h1>Evoluciones</h1>
-                <div class="evoluciones">
-                    <ul>
-                    {#each data.pokemon.evoluciones as evolucion}
-                        <li><p><a href="/pokemon/{evolucion.id}">{evolucion.nombre}</a><img src={evolucion.imagen} alt={evolucion.nombre} width="50"/></p></li>
-                    {/each}
-                    </ul>
-                </div>
-        </div>
+<div class="pokemon-evoluciones">
+    <h1>Evoluciones</h1>
+    <div class="evoluciones">
+        {#each data.pokemon.evoluciones as evolucion}
+            <a href="/pokemon/{evolucion.id}" class="evolucion-card">
+                <img src={evolucion.imagen} alt={evolucion.nombre} />
+                <span>{evolucion.nombre}</span>
+            </a>
+        {/each}
+    </div>
+</div>
+
 
         <div class="pokemon-debilidades">
             <h1>Debilidades</h1>
@@ -144,7 +146,7 @@ body {
     color: var(--text);
 }
 
-/* ------------ CONTENEDOR PRINCIPAL ------------ */
+
 
 .pokemon-detallado {
     display: flex;
@@ -159,7 +161,7 @@ body {
     width: 95%;
 }
 
-/* ------------ TARJETAS GENERALES ------------ */
+
 
 .card {
     background: var(--card);
@@ -169,11 +171,12 @@ body {
     border: 1px solid #e3e6f3;
 }
 
-/* ------------ POKÉMON IMAGEN ------------ */
+
 
 .pokemon-imagen {
     composes: card;
     text-align: center;
+    text-transform: capitalize;
 }
 
 .pokemon-imagen h1 {
@@ -183,7 +186,7 @@ body {
     color: var(--accent);
 }
 
-/* ------------ TIPOS ------------ */
+
 
 .pokemon-tipos {
     composes: card;
@@ -207,7 +210,6 @@ body {
     text-transform: capitalize;
 }
 
-/* ------------ ESTADÍSTICAS ------------ */
 
 .pokemon-estadisticas {
     composes: card;
@@ -238,7 +240,6 @@ body {
     color: var(--accent);
 }
 
-/* ------------ EVOLUCIONES ------------ */
 
 .pokemon-evoluciones {
     composes: card;
@@ -266,7 +267,7 @@ body {
     padding: .3rem;
 }
 
-/* ------------ DEBILIDADES ------------ */
+
 
 .pokemon-debilidades {
     composes: card;
@@ -282,14 +283,76 @@ body {
     text-align: center;
     text-transform: capitalize;
 }
+.pokemon-evoluciones {
+    composes: card;
+    grid-column: span 2;
+}
 
-/* ------------ MOVIMIENTOS ------------ */
+.evoluciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    justify-content: center; 
+    align-items: center;
+    margin-left: 35%;
+}
+
+.evolucion-card {
+    background: #f7f8ff;
+    border: 1px solid #dfe3f7;
+    border-radius: 14px;
+    padding: 0.8rem;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+
+.evolucion-card img {
+    width: 85px;         
+    height: 85px;
+    object-fit: contain;
+    background: white;
+    border-radius: 12px;
+    padding: 0.4rem;
+    box-shadow: var(--shadow);
+}
+
+
+.evolucion-card span {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: capitalize;
+    font-size: 1.1rem;
+}
+
+.evolucion-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    background: white;
+}
+
+
 
 .pokemons-movimiento {
     composes: card;
     grid-column: span 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
 }
 
+
+
+.pokemons-movimiento h1 {
+    grid-column: 1 / -1;
+}
 .caja-info {
     background: #f7f8ff;
     padding: 1rem;
@@ -300,8 +363,9 @@ body {
 
 .movimiento-lista ul {
     list-style: none;
+    text-align: center;
     padding: 0;
-    max-height: 160px;
+    max-height: 250px;
     overflow-y: auto;
 }
 

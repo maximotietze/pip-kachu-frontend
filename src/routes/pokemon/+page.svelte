@@ -102,6 +102,11 @@
             <img src={pokemon.imagen} alt={pokemon.nombre} class="pokemon-img" />
             <div class="pokemon-info">
                 <a href="/pokemon/{pokemon.id}" class="pokemon-name">{pokemon.nombre}</a>
+                <div class="pokemon-tipos">
+                    {#each pokemon.tipos as tipo}
+                        <span>{tipo.nombre}</span>{#if !(pokemon.tipos[pokemon.tipos.length - 1] === tipo)}-{/if}
+                    {/each}
+                </div>
             </div>
         </div>
     {/each}
@@ -200,6 +205,7 @@
     .cards-container {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        text-align: center;
         gap: 1rem;
         max-width: 1000px;
         margin: 0 auto;
@@ -210,6 +216,7 @@
         border-radius: 12px;
         padding: 1rem;
         display: flex;
+        text-transform: capitalize;
         flex-direction: column;
         align-items: center;
         box-shadow: 0 4px 12px rgba(0,0,0,0.08);

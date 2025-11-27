@@ -26,6 +26,10 @@
         {:else}
           <p class="mensaje neutral">No tiene movimientos</p>
         {/if}
+          <form method="POST" action="?/eliminar_integrante" use:enhance style="margin-top:0.5rem">
+            <input type="hidden" name="integrante_id" value={integrante.id} />
+            <button type="submit" class="btn btn-danger">Eliminar integrante</button>
+          </form>
       </div>
     {/each}
   </div>
@@ -34,7 +38,7 @@
 <h2>Añadir Integrante</h2>
 <form method="POST" action="?/crear_integrante" use:enhance class="form-inline">
   <input type="text" name="apodo_integrante" placeholder="Apodo del integrante" required />
-  <select name="pokemon_id">
+  <select name="id_pokemon_integrante">
     {#each data.lista_pokemones as pokemon}
       <option value={pokemon.id}>{pokemon.nombre}</option>
     {/each}
@@ -42,16 +46,61 @@
   <button type="submit" class="btn btn-primary">Crear</button>
 </form>
 
+
+{#if data.equipo.integrantes.length!=0}
 <h2>Agregar Movimiento</h2>
 <form method="POST" action="?/agregar_movimiento" use:enhance class="form-inline">
-  <select name="integrante_id">
+  <select name="integrante_id" required>
+    <option value="" disabled selected>Selecciona integrante</option>
     {#each data.equipo.integrantes as integrante}
       <option value={integrante.id}>{integrante.apodo}</option>
     {/each}
   </select>
-  <input type="number" name="id_movimiento" placeholder="ID de movimiento" required />
+  <select name="id_movimiento" required>
+    <option value="" disabled selected>Selecciona movimiento</option>
+    {#each data.lista_movimientos as movimiento}
+      <option value={movimiento.id}>{movimiento.nombre}</option>
+    {/each}
+  </select>
   <button type="submit" class="btn btn-primary">Añadir movimiento</button>
 </form>
+
+
+<h2>Editar integrante</h2>
+<form method="POST" action="?/actualizar_integrante" use:enhance class="form-inline">
+  <select name="integrante_id" required>
+    <option value="" disabled selected>Selecciona integrante</option>
+    {#each data.equipo.integrantes as integrante}
+      <option value={integrante.id}>{integrante.apodo}</option>
+    {/each}
+  </select>
+  <input type="text" name="apodo" placeholder="Nuevo apodo" required />
+    <div class="grupo-movimientos">
+    {#each [1,2,3,4] as i}
+      <div class="campo-movimiento">
+        {#if i === 1}
+          <select name="movimientos" required>
+            <option value="" disabled selected>Selecciona movimiento (obligatorio)</option>
+            {#each data.lista_movimientos as movimiento}
+              <option value={movimiento.id}>{movimiento.nombre}</option>
+            {/each}
+          </select>
+        {:else}
+          <select name="movimientos">
+            <option value="" disabled selected>Selecciona movimiento</option>
+            {#each data.lista_movimientos as movimiento}
+              <option value={movimiento.id}>{movimiento.nombre}</option>
+            {/each}
+          </select>
+        {/if}
+      </div>
+    {/each}
+  </div>
+  <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{/if}
+
+
 
 
 
@@ -106,6 +155,9 @@
     flex-direction: column;
     align-items: center;
     transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card p {
+    text-transform: capitalize;
   }
   .card:hover {
     transform: translateY(-4px);
@@ -180,5 +232,19 @@
   @keyframes aparecer {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  .grupo-movimientos {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .campo-movimiento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 180px;
   }
 </style>

@@ -17,20 +17,20 @@
         <h2>Explora por categorías</h2>
 
         <div class="cards">
-            <div class="card">
+            <a class="card" href="/pokemon">
                 <h3>Pokémon</h3>
                 <p>Conocé la informacion de cada pokemon</p>
-            </div>
+            </a>
 
-            <div class="card">
+            <a class="card" href="/movimientos">
                 <h3>Movimientos</h3>
                 <p>Encontrá la informacion de ese movimiento y mirá todo en detalle</p>
-            </div>
+            </a>
 
-            <div class="card">
+            <a class="card" href="/equipos">
                 <h3>Equipos</h3>
                 <p>Modo competitivo: Arma un equipo Pokemon</p>
-            </div>
+            </a>
         </div>
     </div>
 
@@ -102,6 +102,10 @@
             justify-content: center;
             gap: 25px;
             flex-wrap: wrap;
+        }
+        .cards a {
+            text-decoration: none;
+            color: inherit;
         }
         .card {
             background: #0077b6;
