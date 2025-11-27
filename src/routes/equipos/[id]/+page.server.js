@@ -3,7 +3,6 @@ import { error } from '@sveltejs/kit';
 import { fail } from '@sveltejs/kit';
 
 export async function load({ params, url }) {
-
   // carga de todos los pokemones usando limit y offset para poder mostrarlos todos en un input
     let lista_pokemones = []
     let limit = 50;
@@ -22,13 +21,32 @@ export async function load({ params, url }) {
           }
         offset += limit;
     }
+    // carga de todos los movimientos usando limit y offset para poder mostrarlos todos en un input
+    let lista_movimientos = []
+    let limit2 = 50;
+    let offset2 = 0;
+     while (true) {
+        const resultado2 = await fetch(
+            `http://localhost:8000/api/movimientos/?limit=${limit2}&offset=${offset2}`);
+        // levanta los pokemones con el limit y offset puesto por las variables
+        const listado_acortado2 = await resultado2.json();
+        // aca no levanta mas pokemones
+        if (listado_acortado2.length === 0) 
+          break;
+          // levanto esos pokemones de listado_acortado y los meto a mi lista definitiva
+        for (const movimiento of listado_acortado2) {
+          lista_movimientos.push(movimiento);
+          }
+        offset2 += limit2;
+    }
+
     let apiUrl = new URL(`http://localhost:8000/api/equipos/${params.id}`)
     const response = await fetch(apiUrl);
     const equipo = await response.json();
      if (!response.ok) {
         throw error(response.status, "ocurrio un error al cargar la pagina");
     }
-    return {equipo,lista_pokemones};
+    return {equipo,lista_pokemones,lista_movimientos};
 }
 
 export const actions = {
@@ -58,7 +76,7 @@ export const actions = {
     
     if (!response.ok) {
       if (response.status === 409) {
-        return fail(409, { error: `Movimiento invalido` });
+        return fail(409, { error: `El pokemon del integrante no tiene el movimiento seleccionado` });
       }
     }
     const result = await response.json();

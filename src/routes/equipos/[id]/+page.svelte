@@ -55,7 +55,11 @@
       <option value={integrante.id}>{integrante.apodo}</option>
     {/each}
   </select>
-  <input type="number" name="id_movimiento" placeholder="ID de movimiento" required />
+<select name="id_movimiento">
+    {#each data.lista_movimientos as movimiento}
+      <option value={movimiento.id}>{movimiento.nombre}</option>
+    {/each}
+  </select>
   <button type="submit" class="btn btn-primary">Añadir movimiento</button>
 </form>
 
